@@ -96,13 +96,22 @@ func (b *Bounds) Polygon() *Polygon {
 // values: the first half are the minimum values for each dimension and the
 // second half are the maximum values for each dimension. If necessary, the
 // layout of b will be extended to cover all the supplied dimensions implied by
-// args.
+// args. When extending to three dimensions, the third dimension is Z.
 func (b *Bounds) Set(args ...float64) *Bounds {
 	if len(args)&1 != 0 {
 		panic("geom: even number of arguments required")
 	}
 	stride := len(args) / 2
-	b.extendStride(stride)
+	if stride > b.layout.Stride() {
+		switch stride {
+		case 1, 2:
+			b.extendLayout(XY)
+		case 3:
+			b.extendLayout(XYZ)
+		default:
+			b.extendLayout(Layout(stride))
+		}
+	}
 	for i := range stride {
 		b.min[i], b.max[i] = args[i], args[i+stride]
 	}

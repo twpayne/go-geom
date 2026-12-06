@@ -215,6 +215,27 @@ func TestBoundsSet(t *testing.T) {
 	})
 }
 
+func TestBoundsSetExtendsLayout(t *testing.T) {
+	b := NewBounds(NoLayout).Set(0, 0, 10, 20)
+	assert.Equal(t, XY, b.Layout())
+	assert.False(t, b.Polygon().Empty())
+
+	b.Set(1, 2, 3, 4, 5, 6)
+	assert.Equal(t, XYZ, b.Layout())
+	assert.Equal(t, 6.0, b.Max(2))
+
+	b = NewBounds(XYM).Set(1, 2, 3, 4, 5, 6)
+	assert.Equal(t, XYM, b.Layout())
+	b.Set(0, 1, 2, 3, 4, 5, 6, 7)
+	assert.Equal(t, XYZM, b.Layout())
+	assert.Equal(t, 7.0, b.Max(3))
+
+	b.Set(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+	b.Set(2, 3, 4, 5)
+	assert.Equal(t, Layout(5), b.Layout())
+	assert.Equal(t, 9.0, b.Max(4))
+}
+
 func TestBoundsSetCoords(t *testing.T) {
 	bounds := &Bounds{layout: XY, min: Coord{0, 0}, max: Coord{10, 10}}
 	bounds.SetCoords(Coord{0, 0}, Coord{20, 20})
