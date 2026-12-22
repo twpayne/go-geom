@@ -2,7 +2,9 @@ package igc
 
 import (
 	"bytes"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/alecthomas/assert/v2"
 
@@ -149,6 +151,24 @@ func TestDecodeHeaders(t *testing.T) {
 			got, err := Read(bytes.NewBufferString(tc.s))
 			assert.NoError(t, err)
 			assert.Equal(t, tc.t.Headers, got.Headers)
+		})
+	}
+}
+
+func TestDecodeTwoDigitYear(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		date string
+		want string
+	}{
+		{name: "2005", date: "130305", want: "2005-03-13T11:01:35Z"},
+		{name: "1995", date: "130395", want: "1995-03-13T11:01:35Z"},
+		{name: "1999", date: "130399", want: "1999-03-13T11:01:35Z"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			tt, err := Read(strings.NewReader("AXXX\r\nHFDTE" + tc.date + "\r\nB1101355206343N00006198WA0058700558\r\n"))
+			assert.NoError(t, err)
+			assert.Equal(t, tc.want, time.Unix(int64(tt.LineString.Coord(0)[3]), 0).UTC().Format(time.RFC3339))
 		})
 	}
 }
