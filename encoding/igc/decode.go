@@ -230,10 +230,10 @@ func (p *parser) parseH(line string) error {
 		}
 		p.day = day
 		p.month = month
-		if year < 70 {
+		if year < 93 {
 			p.year = 2000 + year
 		} else {
-			p.year = 1970 + year
+			p.year = 1900 + year
 		}
 	}
 	return nil
