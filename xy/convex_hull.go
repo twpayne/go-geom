@@ -175,6 +175,8 @@ func (calc *convexHullCalculator) reduce(inputPts []float64) []float64 {
 	if polyPts == nil {
 		return inputPts
 	}
+	// IsPointInRing needs a closed ring.
+	polyPts = append(polyPts, polyPts[:calc.stride]...)
 
 	// add points defining polygon
 	reducedSet := transform.NewTreeSet(calc.layout, comparator{})

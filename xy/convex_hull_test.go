@@ -46,6 +46,22 @@ func TestConvexHull(t *testing.T) {
 	}
 }
 
+func TestConvexHullOfManyPoints(t *testing.T) {
+	// More than 50 points, so that ConvexHull leaves out the inner ones first.
+	coords := []float64{0, 3, 2, 0, 0, 2}
+	for x := 3; x < 10; x++ {
+		for y := 3; y < 10; y++ {
+			coords = append(coords, float64(x), float64(y))
+		}
+	}
+	expected := geom.NewPolygonFlat(geom.XY, []float64{2, 0, 0, 2, 0, 3, 3, 9, 9, 9, 9, 3, 2, 0}, []int{14})
+
+	convexHull := ConvexHullFlat(geom.XY, coords)
+	if !reflect.DeepEqual(convexHull, expected) {
+		t.Errorf("Expected \n\t%v \nwas \n\t%v", expected, convexHull)
+	}
+}
+
 func TestPresort(t *testing.T) {
 	calc := &convexHullCalculator{layout: geom.XY, stride: 2}
 	coords := append([]float64{}, internal.TestRing.FlatCoords()...)
