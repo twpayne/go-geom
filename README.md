@@ -38,7 +38,6 @@ Package `geom` implements efficient geometry types for geospatial applications.
 ### Encoding and decoding
 
 * [GeoJSON](https://pkg.go.dev/github.com/twpayne/go-geom/encoding/geojson)
-* [IGC](https://pkg.go.dev/github.com/twpayne/go-geom/encoding/igc)
 * [KML](https://pkg.go.dev/github.com/twpayne/go-geom/encoding/kml) (encoding only)
 * [WKB](https://pkg.go.dev/github.com/twpayne/go-geom/encoding/wkb)
 * [EWKB](https://pkg.go.dev/github.com/twpayne/go-geom/encoding/ewkb)
@@ -66,9 +65,9 @@ protection is disabled, but can be enabled by setting positive values for
 ## Related libraries
 
 * [github.com/twpayne/go-gpx](https://github.com/twpayne/go-gpx) GPX encoding and decoding
+* [github.com/twpayne/go-igc](https://github.com/twpayne/go-igc) IGC decoding
 * [github.com/twpayne/go-kml](https://github.com/twpayne/go-kml) KML encoding
 * [github.com/twpayne/go-polyline](https://github.com/twpayne/go-polyline) Google Maps Polyline encoding and decoding
-* [github.com/twpayne/go-vali](https://github.com/twpayne/go-vali) IGC validation
 
 ## License
 
