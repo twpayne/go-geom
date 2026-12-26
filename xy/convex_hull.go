@@ -58,6 +58,14 @@ func (calc *convexHullCalculator) getConvexHull() geom.T {
 
 	reducedPts := transform.UniqueCoords(calc.layout, comparator{}, calc.inputPts)
 
+	// The Graham scan needs at least three different points.
+	switch len(reducedPts) / calc.stride {
+	case 1:
+		return geom.NewPointFlat(calc.layout, reducedPts)
+	case 2:
+		return geom.NewLineStringFlat(calc.layout, reducedPts)
+	}
+
 	// use heuristic to reduce points, if large
 	if len(calc.inputPts)/calc.stride > 50 {
 		reducedPts = calc.reduce(calc.inputPts)
