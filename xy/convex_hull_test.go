@@ -22,6 +22,16 @@ func TestConvexHull(t *testing.T) {
 			expected: geom.NewLineStringFlat(geom.XY, []float64{1, 1, 4, 4}),
 		},
 		{
+			// one point three times
+			polygon:  geom.NewLineStringFlat(geom.XYZ, []float64{5, 5, 1, 5, 5, 1, 5, 5, 1}),
+			expected: geom.NewPointFlat(geom.XYZ, []float64{5, 5, 1}),
+		},
+		{
+			// only two different points
+			polygon:  geom.NewLineStringFlat(geom.XY, []float64{1, 4, -1, 4, 1, 4}),
+			expected: geom.NewLineStringFlat(geom.XY, []float64{1, 4, -1, 4}),
+		},
+		{
 			polygon:  geom.NewLineStringFlat(geom.XY, []float64{1, 1, 3, 3, 4, 4, 2, 5}),
 			expected: geom.NewPolygonFlat(geom.XY, []float64{1, 1, 2, 5, 4, 4, 1, 1}, []int{8}),
 		},
