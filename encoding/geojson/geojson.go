@@ -285,11 +285,12 @@ func encodeJSONFloat64WithMaxDecimalDigits(maxDecimalDigits int) func(any) any {
 func EncodeGeometryWithBBox() EncodeGeometryOption {
 	return EncodeGeometryOption{
 		onGeometryHandler: func(g *Geometry, t geom.T, opts ...EncodeGeometryOption) error {
-			bounds := t.Bounds()
+			// An empty geometry has no bounding box, and the infinite
+			// bounds used to represent it cannot be encoded in JSON.
 			if t.Empty() {
-				bounds = geom.NewBounds(t.Layout())
+				return nil
 			}
-			bbox, err := encodeBBox(bounds)
+			bbox, err := encodeBBox(t.Bounds())
 			if err != nil {
 				return err
 			}

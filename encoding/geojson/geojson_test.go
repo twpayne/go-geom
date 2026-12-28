@@ -433,3 +433,18 @@ func TestFeatureCollection(t *testing.T) {
 		})
 	}
 }
+
+func TestEncodeGeometryWithBBoxEmpty(t *testing.T) {
+	for _, g := range []geom.T{
+		geom.NewPointEmpty(geom.XY),
+		geom.NewMultiPoint(geom.XY),
+		geom.NewPolygon(geom.XYZ),
+		geom.NewGeometryCollection(),
+	} {
+		want, err := Marshal(g)
+		assert.NoError(t, err)
+		got, err := Marshal(g, EncodeGeometryWithBBox())
+		assert.NoError(t, err)
+		assert.Equal(t, string(want), string(got))
+	}
+}
