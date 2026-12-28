@@ -433,3 +433,19 @@ func TestFeatureCollection(t *testing.T) {
 		})
 	}
 }
+
+func TestDecodeLeadingEmptyMember(t *testing.T) {
+	coord := geom.Coord{1, 2, 3}
+	ring := []geom.Coord{coord, coord, coord, coord}
+	for _, g := range []geom.T{
+		geom.NewMultiPoint(geom.XYZ).MustSetCoords([]geom.Coord{nil, coord}),
+		geom.NewMultiLineString(geom.XYZ).MustSetCoords([][]geom.Coord{{}, ring}),
+		geom.NewMultiPolygon(geom.XYZ).MustSetCoords([][][]geom.Coord{{}, {ring}}),
+	} {
+		data, err := Marshal(g)
+		assert.NoError(t, err)
+		var got geom.T
+		assert.NoError(t, Unmarshal(data, &got))
+		assert.Equal(t, g, got)
+	}
+}

@@ -91,24 +91,33 @@ func guessLayout0(coords0 []float64) (geom.Layout, error) {
 }
 
 func guessLayout1(coords1 []geom.Coord) (geom.Layout, error) {
-	if len(coords1) == 0 {
-		return DefaultLayout, nil
+	// Empty members do not say anything about the layout, so skip them.
+	for _, coords0 := range coords1 {
+		if len(coords0) != 0 {
+			return guessLayout0(coords0)
+		}
 	}
-	return guessLayout0(coords1[0])
+	return DefaultLayout, nil
 }
 
 func guessLayout2(coords2 [][]geom.Coord) (geom.Layout, error) {
-	if len(coords2) == 0 {
-		return DefaultLayout, nil
+	// Empty members do not say anything about the layout, so skip them.
+	for _, coords1 := range coords2 {
+		if len(coords1) != 0 {
+			return guessLayout1(coords1)
+		}
 	}
-	return guessLayout1(coords2[0])
+	return DefaultLayout, nil
 }
 
 func guessLayout3(coords3 [][][]geom.Coord) (geom.Layout, error) {
-	if len(coords3) == 0 {
-		return DefaultLayout, nil
+	// Empty members do not say anything about the layout, so skip them.
+	for _, coords2 := range coords3 {
+		if len(coords2) != 0 {
+			return guessLayout2(coords2)
+		}
 	}
-	return guessLayout2(coords3[0])
+	return DefaultLayout, nil
 }
 
 // Decode decodes g to a geometry.
